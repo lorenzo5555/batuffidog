@@ -1,10 +1,8 @@
-<?php declare(strict_types=1);
+﻿<?php declare(strict_types=1);
 
+use BatuffidogTimeSlot\Storefront\Controller\SelfWashSlotController;
 use Symfony\Component\Routing\Loader\Configurator\RoutingConfigurator;
 
-return static function (RoutingConfigurator $routes): void {
-
-    $routes->import('../../Storefront/Controller/**/*Controller.php', 'attribute');
-
-    $routes->import('../../Core/**/*Route.php', 'attribute');
+return function (RoutingConfigurator ): void {
+    ->import(SelfWashSlotController::class, 'attribute');
 };
