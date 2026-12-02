@@ -3,6 +3,6 @@
 use BatuffidogTimeSlot\Storefront\Controller\SelfWashSlotController;
 use Symfony\Component\Routing\Loader\Configurator\RoutingConfigurator;
 
-return function (RoutingConfigurator ): void {
-    ->import(SelfWashSlotController::class, 'attribute');
+return function (RoutingConfigurator $routes): void {
+    $routes->import(SelfWashSlotController::class, 'attribute');
 };
