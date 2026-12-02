@@ -1,0 +1,27 @@
+{
+    "name": "batuffidog-time-slot/batuffidog-time-slot",
+    "description": "batuffidog-time-slot/batuffidog-time-slot",
+    "type": "shopware-platform-plugin",
+    "version": "0.1.0",
+    "license": "proprietary",
+    "require": {
+        "shopware/core": "~6.7.0"
+    },
+    "extra": {
+        "shopware-plugin-class": "BatuffidogTimeSlot\\BatuffidogTimeSlot",
+        "label": {
+            "de-DE": "BatuffidogTimeSlot",
+            "en-GB": "BatuffidogTimeSlot"
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "BatuffidogTimeSlot\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "BatuffidogTimeSlot\\Tests\\": "tests/"
+        }
+    }
+}

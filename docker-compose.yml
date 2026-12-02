@@ -1,0 +1,16 @@
+services:
+  shopware:
+    image: dockware/dev:latest
+    container_name: shopware-clean-dev
+    ports:
+      - "8000:80"
+      - "3306:3306"
+    environment:
+      - XDEBUG_ENABLED=0
+    volumes:
+      - shopware-db:/var/lib/mysql
+      - shopware-app:/var/www/html
+
+volumes:
+  shopware-db: {}
+  shopware-app: {}
