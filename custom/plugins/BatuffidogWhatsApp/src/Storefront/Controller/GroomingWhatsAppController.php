@@ -1,4 +1,4 @@
-﻿<?php declare(strict_types=1);
+<?php declare(strict_types=1);
 
 namespace BatuffidogWhatsApp\Storefront\Controller;
 
@@ -12,21 +12,21 @@ use Symfony\Component\Routing\Attribute\Route;
 class GroomingWhatsAppController extends StorefrontController
 {
     public function __construct(
-        private readonly SystemConfigService 
+        private readonly SystemConfigService $systemConfigService
     ) {
     }
 
     #[Route(path: '/batuffidog/toelettatura', name: 'frontend.batuffidog.grooming.whatsapp', methods: ['GET'])]
-    public function bookingPage(Request ): Response
+    public function bookingPage(Request $request): Response
     {
-         = ->attributes->get('sw-sales-channel-id');
-         = ->systemConfigService->getDomain('BatuffidogWhatsApp.config.', , true);
+        $salesChannelId = $request->attributes->get('sw-sales-channel-id');
+        $config = $this->systemConfigService->getDomain('BatuffidogWhatsApp.config.', $salesChannelId, true);
 
-        return ->renderStorefront('@BatuffidogWhatsApp/storefront/page/batuffidog/grooming-whatsapp.html.twig', [
-            'waEnabled' => (bool) (['BatuffidogWhatsApp.config.enabled'] ?? true),
-            'waPhone' => preg_replace('/\D+/', '', (string) (['BatuffidogWhatsApp.config.phoneNumber'] ?? '393470000000')),
-            'waTitle' => (string) (['BatuffidogWhatsApp.config.groomingLabel'] ?? 'Prenota Toelettatura su WhatsApp'),
-            'waDefaultMessage' => (string) (['BatuffidogWhatsApp.config.defaultMessage'] ?? 'Ciao Batuffidog, vorrei prenotare una toelettatura.'),
+        return $this->renderStorefront('@BatuffidogWhatsApp/storefront/page/batuffidog/grooming-whatsapp.html.twig', [
+            'waEnabled' => (bool) ($config['BatuffidogWhatsApp.config.enabled'] ?? true),
+            'waPhone' => preg_replace('/\D+/', '', (string) ($config['BatuffidogWhatsApp.config.phoneNumber'] ?? '393470000000')),
+            'waTitle' => (string) ($config['BatuffidogWhatsApp.config.groomingLabel'] ?? 'Prenota Toelettatura su WhatsApp'),
+            'waDefaultMessage' => (string) ($config['BatuffidogWhatsApp.config.defaultMessage'] ?? 'Ciao Batuffidog, vorrei prenotare una toelettatura.'),
         ]);
     }
 }
