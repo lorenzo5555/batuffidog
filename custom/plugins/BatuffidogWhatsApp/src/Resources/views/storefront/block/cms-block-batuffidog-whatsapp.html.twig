@@ -1,0 +1,21 @@
+{% block block_batuffidog_whatsapp %}
+{% set waPhone = config('BatuffidogWhatsApp.config.phoneNumber')|default('393470000000')|replace({'+': '', ' ': '', '-': ''}) %}
+{% set waMessage = config('BatuffidogWhatsApp.config.defaultMessage')|default('Ciao Batuffidog, vorrei prenotare una toelettatura.') %}
+
+<div class="cms-block-batuffidog-whatsapp">
+    {% block block_batuffidog_whatsapp_content %}
+        <div class="container py-3 text-center"
+             data-batuffidog-whatsapp
+             data-batuffidog-whatsapp-options='{{ {
+                 waPhone: waPhone,
+                 waDefaultMessage: waMessage
+             }|json_encode|e('html_attr') }}'>
+            <button type="button"
+                    class="btn btn-success px-4 py-2 fw-bold"
+                    data-wa-open-button="true">
+                PRENOTA SU WHATSAPP
+            </button>
+        </div>
+    {% endblock %}
+</div>
+{% endblock %}

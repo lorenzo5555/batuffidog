@@ -1,27 +1,18 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-        xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/shopware/shopware/trunk/src/Core/System/SystemConfig/Schema/config.xsd">
-    <card>
-        <title>Prenotazione WhatsApp - Toelettatura</title>
-        <input-field type="bool">
-            <name>enabled</name>
-            <label>Attiva prenotazione WhatsApp toelettatura</label>
-            <defaultValue>true</defaultValue>
-        </input-field>
-        <input-field type="text">
-            <name>phoneNumber</name>
-            <label>Numero WhatsApp (prefisso internazionale senza + o spazi, es. 393471234567)</label>
-            <defaultValue>393470000000</defaultValue>
-        </input-field>
-        <input-field type="text">
-            <name>groomingLabel</name>
-            <label>Titolo sezione / pulsante toelettatura</label>
-            <defaultValue>Prenota Toelettatura su WhatsApp</defaultValue>
-        </input-field>
-        <input-field type="textarea">
-            <name>defaultMessage</name>
-            <label>Messaggio iniziale WhatsApp</label>
-            <defaultValue>Ciao Batuffidog, vorrei prenotare una toelettatura.</defaultValue>
-        </input-field>
-    </card>
+    xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/shopware/shopware/trunk/src/Core/System/SystemConfig/Schema/config.xsd">
+<card>
+    <title>Impostazioni Prenotazione WhatsApp</title>
+    <input-field type="text">
+        <name>phoneNumber</name>
+        <label>Numero di cellulare WhatsApp</label>
+        <helpText>Inserisci il numero con prefisso internazionale senza + o spazi (es. 393471234567)</helpText>
+        <defaultValue>393470000000</defaultValue>
+    </input-field>
+    <input-field type="textarea">
+        <name>defaultMessage</name>
+        <label>Messaggio predefinito WhatsApp</label>
+        <defaultValue>Ciao Batuffidog, vorrei prenotare una toelettatura.</defaultValue>
+    </input-field>
+</card>
 </config>

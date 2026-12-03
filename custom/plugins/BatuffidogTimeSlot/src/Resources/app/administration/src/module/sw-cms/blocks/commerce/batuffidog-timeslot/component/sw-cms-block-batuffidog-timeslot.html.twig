@@ -1,0 +1,69 @@
+﻿{% block sw_cms_block_batuffidog_timeslot %}
+<div class="sw-cms-block-batuffidog-timeslot" style="padding: 16px; border: 1px solid #d1d9e0; border-radius: 6px; background: #ffffff;">
+    {% block sw_cms_block_batuffidog_timeslot_content %}
+        <h4 style="margin: 0 0 4px;">Prenotazione Self Wash</h4>
+        <p style="margin: 0 0 12px; color: #52667a;">Seleziona data e orario</p>
+
+        <div style="margin-bottom: 12px;">
+            <strong style="font-size: 12px; display: block; margin-bottom: 6px;">Data</strong>
+            <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                <button
+                    v-for="day in adminDates"
+                    :key="day"
+                    type="button"
+                    @click="selectAdminDate(day)"
+                    :style="{
+                        padding: '5px 10px',
+                        border: '1px solid #189eff',
+                        background: selectedAdminDate === day ? '#189eff' : '#ffffff',
+                        color: selectedAdminDate === day ? '#ffffff' : '#189eff',
+                        borderRadius: '4px',
+                        fontSize: '12px',
+                        fontWeight: selectedAdminDate === day ? '600' : '400',
+                        cursor: 'pointer'
+                    }"
+                >
+                    {{ day }}
+                </button>
+            </div>
+        </div>
+
+        <div style="margin-bottom: 14px;">
+            <strong style="font-size: 12px; display: block; margin-bottom: 6px;">Orari</strong>
+            <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                <button
+                    v-for="slot in adminTimes"
+                    :key="slot"
+                    type="button"
+                    @click="selectAdminTime(slot)"
+                    :style="{
+                        padding: '5px 10px',
+                        border: '1px solid #189eff',
+                        background: selectedAdminTime === slot ? '#189eff' : '#ffffff',
+                        color: selectedAdminTime === slot ? '#ffffff' : '#189eff',
+                        borderRadius: '4px',
+                        fontSize: '12px',
+                        fontWeight: selectedAdminTime === slot ? '600' : '400',
+                        cursor: 'pointer'
+                    }"
+                >
+                    {{ slot }}
+                </button>
+            </div>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <button
+                type="button"
+                @click="confirmAdminBooking"
+                style="padding: 6px 14px; border: none; background: #37b24d; color: #ffffff; border-radius: 4px; font-size: 12px; font-weight: 600; cursor: pointer;"
+            >
+                Prenota
+            </button>
+            <span v-if="adminBookedMessage" style="font-size: 12px; font-weight: 600; color: #189eff;">
+                {{ adminBookedMessage }}
+            </span>
+        </div>
+    {% endblock %}
+</div>
+{% endblock %}

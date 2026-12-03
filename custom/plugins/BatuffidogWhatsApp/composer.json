@@ -1,27 +1,22 @@
 {
-    "name": "batuffidog-whats-app/batuffidog-whats-app",
-    "description": "batuffidog-whats-app/batuffidog-whats-app",
-    "type": "shopware-platform-plugin",
-    "version": "0.1.0",
-    "license": "proprietary",
-    "require": {
-        "shopware/core": "~6.7.0"
-    },
-    "extra": {
-        "shopware-plugin-class": "BatuffidogWhatsApp\\BatuffidogWhatsApp",
-        "label": {
-            "de-DE": "BatuffidogWhatsApp",
-            "en-GB": "BatuffidogWhatsApp"
-        }
-    },
-    "autoload": {
-        "psr-4": {
-            "BatuffidogWhatsApp\\": "src/"
-        }
-    },
-    "autoload-dev": {
-        "psr-4": {
-            "BatuffidogWhatsApp\\Tests\\": "tests/"
-        }
+"name": "batuffidog/whatsapp",
+"description": "Modulo prenotazione WhatsApp per Batuffidog",
+"type": "shopware-platform-plugin",
+"version": "1.0.0",
+"license": "MIT",
+"require": {
+    "shopware/core": "~6.6.0 || ~6.7.0"
+},
+"extra": {
+    "shopware-plugin-class": "BatuffidogWhatsApp\\BatuffidogWhatsApp",
+    "label": {
+        "de-DE": "Batuffidog WhatsApp",
+        "en-GB": "Batuffidog WhatsApp"
     }
+},
+"autoload": {
+    "psr-4": {
+        "BatuffidogWhatsApp\\": "src/"
+    }
+}
 }
