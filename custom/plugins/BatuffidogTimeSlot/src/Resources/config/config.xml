@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="UTF-8"?>
+<?xml version="1.0" encoding="UTF-8"?>
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/shopware/shopware/trunk/src/Core/System/SystemConfig/Schema/config.xsd">
     <card>
@@ -26,7 +26,7 @@
         <input-field type="int">
             <name>daysAhead</name>
             <label>Giorni prenotabili in avanti</label>
-            <defaultValue>7</defaultValue>
+            <defaultValue>9</defaultValue>
         </input-field>
         <input-field type="int">
             <name>stationsCount</name>

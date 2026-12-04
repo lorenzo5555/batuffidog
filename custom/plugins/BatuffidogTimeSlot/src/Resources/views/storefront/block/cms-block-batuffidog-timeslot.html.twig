@@ -1,7 +1,7 @@
-﻿{% block block_batuffidog_timeslot %}
+{% block block_batuffidog_timeslot %}
 {% set stationsCount = stationsCount|default(1) %}
 {% set slotEnabled = slotEnabled|default(true) %}
-{% set baseDate = "now"|date_modify("+7 days") %}
+{% set baseDate = "now" %}
 {% set dayNames = {
     'Mon': 'lun',
     'Tue': 'mar',
@@ -12,7 +12,7 @@
     'Sun': 'dom'
 } %}
 {% set defaultDates = [] %}
-{% for i in 0..6 %}
+{% for i in 0..8 %}
     {% set currentDay = baseDate|date_modify("+" ~ i ~ " days") %}
     {% set enDay = currentDay|date('D') %}
     {% set itDay = dayNames[enDay]|default(enDay|lower) %}

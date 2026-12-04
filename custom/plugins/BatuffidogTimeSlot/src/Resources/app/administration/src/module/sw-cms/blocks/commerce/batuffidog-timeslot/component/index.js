@@ -1,4 +1,4 @@
-﻿import template from './sw-cms-block-batuffidog-timeslot.html.twig';
+import template from './sw-cms-block-batuffidog-timeslot.html.twig';
 
 Shopware.Component.register('sw-cms-block-batuffidog-timeslot', {
 template,
@@ -15,7 +15,9 @@ data() {
             'dom 06/12',
             'lun 07/12',
             'mar 08/12',
-            'mer 09/12'
+            'mer 09/12',
+            'gio 10/12',
+            'ven 11/12'
         ],
         adminTimes: [
             '09:00',

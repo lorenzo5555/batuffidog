@@ -26,7 +26,7 @@ public function slotPanel(Request $request): Response
     $openingHour = max(0, min(23, (int) ($config['BatuffidogTimeSlot.config.openingHour'] ?? 8)));
     $closingHour = max($openingHour + 1, min(24, (int) ($config['BatuffidogTimeSlot.config.closingHour'] ?? 20)));
     $slotMinutes = max(15, min(180, (int) ($config['BatuffidogTimeSlot.config.slotMinutes'] ?? 30)));
-    $daysAhead = max(1, min(30, (int) ($config['BatuffidogTimeSlot.config.daysAhead'] ?? 7)));
+    $daysAhead = max(1, min(30, (int) ($config['BatuffidogTimeSlot.config.daysAhead'] ?? 9)));
     $stationsCount = max(1, min(20, (int) ($config['BatuffidogTimeSlot.config.stationsCount'] ?? 2)));
 
     $dates = [];
